@@ -1,0 +1,45 @@
+{
+  "name": "haus-grace-intelligence",
+  "main": "worker/intelligence/worker.js",
+  "compatibility_date": "2026-08-20",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "haus-grace-intelligence",
+      "database_id": "ecacff19-a3e1-4345-b8d2-42fb0d4e9bec"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "haus-grace-intelligence-media"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "services": [
+    {
+      "binding": "ORIGIN",
+      "service": "haus-grace-primary"
+    },
+    {
+      "binding": "PUBLISHER",
+      "service": "espacios-project-publisher"
+    },
+    {
+      "binding": "SHELL",
+      "service": "espacios-public-shell"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "7 4,10,16 * * *",
+      "29 */6 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
