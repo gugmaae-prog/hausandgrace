@@ -1,5 +1,5 @@
 export default (() => {
-const ROOT="https://hausandgrace.ae", BASE="/insights/daily", RELEASE="2026-12-12.hg2";
+const ROOT="https://hausandgrace.ae", BASE="/insights/daily", RELEASE="2026-12-12.hg3";
 const h=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=s=>{try{const u=new URL(s);return u.protocol==="https:"?u.href:"#";}catch{return "#";}};
 const j=(s,f=[])=>{try{return JSON.parse(s)}catch{return f}};
