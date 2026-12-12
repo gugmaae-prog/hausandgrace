@@ -1,5 +1,5 @@
 export default (()=>{
-const ROOT="https://hausandgrace.ae", REL="2026-12-12.hg1",GEN="initial-20261212";
+const ROOT="https://hausandgrace.ae", REL="2026-12-12.hg2",GEN="initial-20261212";
 const h=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const parse=(s,f={})=>{try{return JSON.parse(s)}catch{return f}};
 const norm=s=>String(s||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -100,6 +100,7 @@ const headers=new Headers(resp.headers);headers.delete("Content-Length");headers
 return {async fetch(req,env,editorial){const u=new URL(req.url),p=u.pathname.replace(/\/$/,"")||"/";const preview=!["hausandgrace.ae","www.hausandgrace.ae"].includes(u.hostname);if(u.hostname==="www.hausandgrace.ae"){u.hostname="hausandgrace.ae";return Response.redirect(u.href,301)}const target=preview?new Request(ROOT+u.pathname+u.search,req):req;
 if(p==="/api/grace-chat")return grace(target,env);
 if(p==="/api/projects")return projectApi(target,env);
+if(p.startsWith("/api/projects/")||p.startsWith("/api/projects-"))return env.PUBLISHER.fetch(target);
 if(p.startsWith("/insights/daily")||p==="/api/market-daily")return editorial.fetch(preview?req:target,env);
 if(p.startsWith("/intelligence/media/")&&["GET","HEAD"].includes(req.method))return media(target,env,p);
 if(p==="/intelligence/health")return health(env);
